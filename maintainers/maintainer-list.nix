@@ -31151,6 +31151,12 @@
     github = "UnsolvedCypher";
     githubId = 3170853;
   };
+  unteem = {
+    email = "timothee@indiehosters.net";
+    github = "unteem";
+    githubId = 5905254;
+    name = "Timothee Gosselin";
+  };
   untio11 = {
     name = "Robin Kneepkens";
     github = "untio11";
