@@ -514,7 +514,10 @@ in
             proxy_set_header X-Amz-Date $authDate;
             proxy_set_header X-Amz-Content-SHA256 $authContentSha256;
 
+            proxy_hide_header Content-Disposition;
             add_header Content-Disposition "attachment";
+            add_header Content-Security-Policy "default-src 'none'; sandbox" always;
+            add_header X-Content-Type-Options "nosniff" always;
           '';
         };
 
@@ -529,6 +532,14 @@ in
             proxy_set_header Authorization $authHeader;
             proxy_set_header X-Amz-Date $authDate;
             proxy_set_header X-Amz-Content-SHA256 $authContentSha256;
+
+            # Relay the Content-Disposition of the media-auth response, which forces the
+            # download of active content. An empty value adds no header.
+            auth_request_set $mediaContentDisposition $upstream_http_content_disposition;
+            proxy_hide_header Content-Disposition;
+            add_header Content-Disposition $mediaContentDisposition;
+            add_header Content-Security-Policy "default-src 'none'; sandbox" always;
+            add_header X-Content-Type-Options "nosniff" always;
           '';
         };
       };
