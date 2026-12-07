@@ -17325,6 +17325,8 @@ self: super: with self; {
 
   python-i18n = callPackage ../development/python-modules/python-i18n { };
 
+  python-icap = callPackage ../development/python-modules/python-icap { };
+
   python-idzip = callPackage ../development/python-modules/python-idzip { };
 
   python-ipmi = callPackage ../development/python-modules/python-ipmi { };
