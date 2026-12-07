@@ -7,20 +7,23 @@
   nixosTests,
 }:
 let
-  version = "0.19.0";
+  version = "1.2.0";
 
   src = fetchFromGitHub {
     owner = "suitenumerique";
     repo = "drive";
     tag = "v${version}";
-    hash = "sha256-y9lvGYTIxpuTA0mFDl616JxX+RF5+5Ea8k/NWlLjrZk=";
+    hash = "sha256-qvdlhW5Lo+NOHber3sOXm0udCeqhQjSpp4AM+/JyQVQ=";
   };
 
   meta = {
     homepage = "https://github.com/suitenumerique/drive";
     changelog = "https://github.com/suitenumerique/drive/blob/${src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ soyouzpanda ];
+    maintainers = with lib.maintainers; [
+      soyouzpanda
+      unteem
+    ];
     platforms = lib.platforms.linux;
   };
 
@@ -72,9 +75,11 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       django-lasuite
       django-ltree
       django-parler
+      django-prometheus
       django-pydantic-field
       django-redis
       django-storages
+      django-structlog
       django-timezone-field
       djangorestframework
       djangorestframework-api-key
@@ -90,6 +95,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       mozilla-django-oidc
       nested-multipart-parser
       posthog
+      prometheus-client
       psycopg
       pydantic
       pyjwt
@@ -97,11 +103,14 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       redis
       requests
       sentry-sdk
+      structlog
       url-normalize
       whitenoise
       zipstream-ng
     ]
     ++ celery.optional-dependencies.redis
+    ++ django-lasuite.optional-dependencies.all
+    ++ psycopg.optional-dependencies.pool
     ++ django-storages.optional-dependencies.s3;
 
   pythonRelaxDeps = true;

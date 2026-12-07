@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   offlineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/src/mail/yarn.lock";
-    hash = "sha256-UPIb9QJk+zC8wYeBeDnmlGLhHDhsEOoT+qquFM1XyqU=";
+    hash = "sha256-PK7f+JDODEvS/ZImF0aCPm6ybfvu2K2lbRn3OstS0lA=";
   };
 
   nativeBuildInputs = [

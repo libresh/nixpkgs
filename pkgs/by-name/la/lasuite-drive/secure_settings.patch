@@ -1,8 +1,8 @@
 diff --git a/drive/settings.py b/drive/settings.py
-index 82f4d31..3d66c23 100755
+index 80207c60..53f341fe 100755
 --- a/drive/settings.py
 +++ b/drive/settings.py
-@@ -775,19 +775,24 @@ class Production(Base):
+@@ -2242,11 +2242,16 @@ class Production(Base):
      #
      # In other cases, you should comment the following line to avoid security issues.
      # SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -21,9 +21,10 @@ index 82f4d31..3d66c23 100755
 +        True, environ_name="SECURE_HSTS_INCLUDE_SUBDOMAINS")
 +    SECURE_SSL_REDIRECT = values.BooleanValue(
 +        True, environ_name="SECURE_SSL_REDIRECT")
+     # /metrics joins the probes only with PROMETHEUS_METRICS_SSL_REDIRECT_EXEMPT,
+     # see setup_prometheus_metrics
      SECURE_REDIRECT_EXEMPT = [
-         "^__lbheartbeat__",
-         "^__heartbeat__",
+@@ -2255,8 +2260,8 @@ class Production(Base):
      ]
  
      # Modern browsers require to have the `secure` attribute on cookies with `Samesite=none`
